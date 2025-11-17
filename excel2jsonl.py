@@ -154,12 +154,20 @@ class ExcelToJSONL:
         # Write JSONL file
         with open(self.output_path, 'w', encoding='utf-8') as f:
             for idx, row_data in enumerate(excel_data, start=1):
+                # Convert row data to string format for content field
+                content_parts = []
+                for key, value in row_data.items():
+                    if value is not None:
+                        content_parts.append(f"{key}: {value}")
+                content_string = " | ".join(content_parts)
+
                 # Create JSONL entry with RAGaaS fields
                 jsonl_entry = {
                     "doc_id": f"{self.doc_id}_row_{idx}",
                     "title": self.title,
                     "permission_groups": self.permission_groups,
                     "created_time": self.created_time,
+                    "content": content_string,
                     "data": row_data
                 }
 
